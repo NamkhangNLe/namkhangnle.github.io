@@ -128,7 +128,7 @@ export const posts = [
       { type: 'h2', text: 'Put it together' },
       { type: 'p', text: 'The system is unglamorous, which is why it works: write a headline that says what you deliver, not where you sit; tell your story in the About — hook, proof, invitation; copy your XYZ bullets into Experience; and spend one afternoon on the polish.' },
       { type: 'p', text: 'Do that and your profile stops being a static resume and starts being a beacon. You cannot control which recruiter searches tomorrow, or what role opens up next quarter. You can control whether they find you when they do.' },
-      { type: 'p', text: 'If you haven\'t fixed the resume yet, start there — the resume formula is what your Experience section is built from: [the resume formula](https://namkhangnle.github.io/?post=resume-formula)' },
+      { type: 'p', text: 'If you haven\'t fixed the resume yet, start there — the resume formula is what your Experience section is built from: [the resume formula](https://namkhangnle.com/?post=resume-formula)' },
       { type: 'p', text: 'Go stand at the stop.' },
     ],
   },

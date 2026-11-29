@@ -8,7 +8,7 @@ const experienceData = [
         url: 'https://about.meta.com/',
         title: 'Software Engineer II',
         period: 'Aug 2025 - Present',
-        location: 'San Francisco Bay Area',
+        location: 'New York, NY',
         skills: ['Agentic AI systems', 'LLM harnesses', 'Agent evaluation', 'Context engineering', 'PyTorch', 'Distributed Systems'],
         points: [
             'Build infrastructure for agentic AI systems at Meta — agent harnesses and evaluation for the AI assistants used across the company.',
@@ -42,7 +42,7 @@ const experienceData = [
             'Spearheaded Event Master Central, a full stack application for real-time corporate action event monitoring of financial assets in Angular & Oracle Database increasing engineering awareness of deployment failures by 18%.',
             'Revamped authentication logic, fortifying API token validation for REST API calls, contributing an 85% uptime to production.',
             'Orchestrated seamless integration with Institutional Services Group’s Cloud services using Spring Boot, optimizing performance through JSON-based HTTP requests, and enhancing overall efficiency by 15% across the application.',
-            'Leveraged Python’s Pandas DataFrame to analyze surface temperatures vs global domestic product, resulting in a 0.8 positive correlation within Tableu in support of Citi’s 1 trillion dollar commitment to sustainable finance.'
+            'Leveraged Python’s Pandas DataFrame to analyze surface temperatures vs global domestic product, resulting in a 0.8 positive correlation within Tableau in support of Citi’s 1 trillion dollar commitment to sustainable finance.'
         ]
     },
     {

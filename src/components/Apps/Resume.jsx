@@ -2,7 +2,8 @@ import React from 'react';
 
 // In-site, readable rendering of Namkhang's resume (Namkhang_Le_Resume.pdf).
 // Used on phone widths, where the full-page PDF scales too small to read.
-// The text below reproduces the PDF verbatim.
+// The text follows the PDF with the Nov 24 corrections applied (New York
+// location, namkhangnle.com, and the two fixed bullets below).
 export default function Resume() {
     return (
         <div className="bg-white text-gray-800 font-sans select-none">
@@ -11,10 +12,10 @@ export default function Resume() {
                 <div className="text-center space-y-1">
                     <h1 className="text-2xl font-black text-gray-900 tracking-tight">Namkhang Le</h1>
                     <p className="text-[13px] text-gray-600">
-                        NamkhangNLe@hotmail.com | (571) 443-0967 | San Francisco, CA
+                        NamkhangNLe@hotmail.com | (571) 443-0967 | New York, NY
                     </p>
                     <p className="text-[13px] text-gray-600">
-                        NamkhangNLe.github.io | linkedin.com/in/NamkhangNLe
+                        namkhangnle.com | linkedin.com/in/NamkhangNLe
                     </p>
                     <p className="pt-2">
                         <a
@@ -37,7 +38,7 @@ export default function Resume() {
                     <div className="space-y-1">
                         <div className="flex items-baseline justify-between gap-4">
                             <h3 className="font-bold text-gray-900">Meta (Facebook)</h3>
-                            <span className="text-[13px] text-gray-500 whitespace-nowrap">Menlo Park, CA</span>
+                            <span className="text-[13px] text-gray-500 whitespace-nowrap">New York, NY</span>
                         </div>
                         <div className="flex items-baseline justify-between gap-4">
                             <p className="text-[14px] text-gray-700">Software Engineer</p>
@@ -45,7 +46,7 @@ export default function Resume() {
                         </div>
                         <ul className="list-disc pl-5 space-y-1 text-[14px] leading-relaxed text-gray-700">
                             <li>Architected a semantic search and embedding-based retrieval system, improving content discovery and content accuracy.</li>
-                            <li>Standardized LLM evaluation pipelines to benchmark GenAI features, reducing hallucination rates by 34% and accuracy by 12%.</li>
+                            <li>Standardized LLM evaluation pipelines to benchmark GenAI features, reducing hallucination rates by 34% and increasing accuracy by 12%.</li>
                             <li>Shipped new GenAI feature on Android, launching AI-powered summaries and contextual suggestions to 3B+ users.</li>
                             <li>Led development of an internal full-stack application (React, GraphQL) that scaled Facebook&apos;s meme strategy across surfaces, enabling automated content analysis, curation workflows, and cross-functional collaboration.</li>
                         </ul>
@@ -80,7 +81,7 @@ export default function Resume() {
                             <li>Spearheaded Event Master Central, a full stack application for real-time corporate action event monitoring of financial assets in Angular &amp; Oracle Database increasing engineering awareness of deployment failures by 18%.</li>
                             <li>Revamped authentication logic, fortifying API token validation for REST API calls, contributing an 85% uptime to production.</li>
                             <li>Orchestrated seamless integration with Institutional Services Group&apos;s Cloud services using Spring Boot, optimizing performance through JSON-based HTTP requests, and enhancing overall efficiency by 15% across the application.</li>
-                            <li>Leveraged 2 Python&apos;s Pandas DataFrame to analyze surface temperatures vs global domestic product, resulting in a 0.8 positive correlation within Tableau in support of Citi&apos;s 1 trillion dollar commitment to sustainable finance.</li>
+                            <li>Leveraged Python&apos;s Pandas DataFrame to analyze surface temperatures vs global domestic product, resulting in a 0.8 positive correlation within Tableau in support of Citi&apos;s 1 trillion dollar commitment to sustainable finance.</li>
                         </ul>
                     </div>
 
