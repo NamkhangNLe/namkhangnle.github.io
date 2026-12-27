@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const posts = (await getCollection('archive', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+<Base title="Archive" description="Older career and undergraduate writing by Namkhang Le.">
+  <div class="masthead">
+    <h1>Archive</h1>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Light / Dark theme toggle">Light / Dark</button>
+  </div>
+  <p class="bio">Older career and undergraduate writing, kept for reference.</p>
+  <ul class="post-list">
+    {posts.map((post) => (
+      <li>
+        <time datetime={post.data.date.toISOString().slice(0, 10)}>{post.data.date.toISOString().slice(0, 10)}</time>
+        <a href={`/archive/${post.id}/`}>{post.data.title}</a>
+      </li>
+    ))}
+  </ul>
+</Base>

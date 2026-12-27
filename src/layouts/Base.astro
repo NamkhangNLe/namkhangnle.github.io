@@ -1,0 +1,88 @@
+---
+import globalCss from '../styles/global.css?inline';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+  noindex?: boolean;
+  type?: 'website' | 'article';
+}
+
+const {
+  title = 'Namkhang Le',
+  description = 'Software Engineer II at Meta working on agent infrastructure, harnesses, and evaluation systems.',
+  canonicalPath = Astro.url.pathname,
+  noindex = false,
+  type = 'website',
+} = Astro.props;
+const canonical = new URL(canonicalPath, 'https://namkhangnle.com').href;
+const pageTitle = title === 'Namkhang Le' ? title : `${title} — Namkhang Le`;
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Namkhang Le',
+  url: 'https://namkhangnle.com/',
+  jobTitle: 'Software Engineer II, Agentic Systems',
+  worksFor: { '@type': 'Organization', name: 'Meta' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Georgia Institute of Technology' },
+  sameAs: [
+    'https://github.com/NamkhangNLe',
+    'https://x.com/namkhangnle',
+    'https://www.linkedin.com/in/namkhangnle/',
+  ],
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <style set:html={globalCss} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content="https://namkhangnle.com/pfp.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d0d0d" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="application/rss+xml" title="Namkhang Le — Notes" href="/rss.xml" />
+    <script type="application/ld+json" set:html={JSON.stringify(person)} />
+    <script is:inline>
+      (() => {
+        const saved = localStorage.getItem('theme');
+        if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+        if (location.pathname === '/') {
+          const params = new URLSearchParams(location.search);
+          const archive = { obsession: 1, 'resume-formula': 1, 'linkedin-beacon': 1, 'pura-battery-note': 1 };
+          const slug = params.get('post') || params.get('research');
+          if (slug && archive[slug]) location.replace('/archive/' + slug + '/');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <main><slot /></main>
+    <footer>
+      © {new Date().getFullYear()} Namkhang Le · <a href="/archive/">Archive</a> · <a href="/rss.xml">RSS</a>
+    </footer>
+    <script is:inline>
+      document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => {
+        const root = document.documentElement;
+        const dark = root.dataset.theme === 'dark' ||
+          (!root.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
+        root.dataset.theme = dark ? 'light' : 'dark';
+        localStorage.setItem('theme', root.dataset.theme);
+      });
+    </script>
+  </body>
+</html>

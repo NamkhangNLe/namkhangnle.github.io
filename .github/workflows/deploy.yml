@@ -1,5 +1,5 @@
-# Build and deploy Vite React app to GitHub Pages
-name: Deploy Vite to GitHub Pages
+# Build and deploy Astro site to GitHub Pages
+name: Deploy Astro to GitHub Pages
 
 on:
   # Runs on pushes targeting the default branch
