@@ -1,0 +1,79 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const notes = (await getCollection('notes', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+<Base>
+  <header>
+    <div class="masthead">
+      <h1>Namkhang Le</h1>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Light / Dark theme toggle">Light / Dark</button>
+    </div>
+    <p class="bio">
+      Software Engineer II at Meta in New York, working on agent infrastructure, harnesses, and
+      evaluation systems. Interested in RL environments, reward-hacking detection, and reliable
+      tool-using agents. Previously at AWS, Citigroup, and Lockheed Martin; B.S. in Computer
+      Science from Georgia Tech (’25).
+    </p>
+    <nav class="links" aria-label="Profiles and contact">
+      <a href="https://github.com/NamkhangNLe">GitHub</a>
+      <a href="https://x.com/namkhangnle">X</a>
+      <a href="https://www.linkedin.com/in/namkhangnle/">LinkedIn</a>
+      <a href="mailto:NamkhangNLe@hotmail.com">Email</a>
+      <a href="/Namkhang_Le_Resume.pdf">Resume</a>
+      <a href="/rss.xml">RSS</a>
+    </nav>
+  </header>
+
+  <section aria-labelledby="writing">
+    <h2 id="writing">Writing</h2>
+    {notes.length ? (
+      <ul class="post-list">
+        {notes.map((note) => (
+          <li>
+            <time datetime={note.data.date.toISOString().slice(0, 10)}>
+              {note.data.date.toISOString().slice(0, 10)}
+            </time>
+            <a href={`/notes/${note.id}/`}>{note.data.title}</a>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p>
+        Writing notes on agent harnesses, RL environments, and evaluation — first essays
+        forthcoming. Older career notes live in the <a href="/archive/">archive</a>.
+      </p>
+    )}
+  </section>
+
+  <section aria-labelledby="work">
+    <h2 id="work">Selected work</h2>
+    <ul class="work-list">
+      <li>
+        <strong>Open-source RL / evaluation work</strong> — first public release forthcoming.
+      </li>
+      <li>
+        <a href="https://namkhangnle.com/postcard/"><strong>Postcard</strong></a> —
+        friend-curated city guides and day planning on the web.
+      </li>
+      <li>
+        <a href="https://hemodynamics.vercel.app/"><strong>Emory ICU Hemodynamics Calculator</strong></a> —
+        clinical trend visualization built with Emory University School of Medicine; 3rd Place,
+        Georgia Tech CS Capstone.
+      </li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="background">
+    <h2 id="background">Background</h2>
+    <ul class="timeline">
+      <li><span class="when">2025 – Present</span><span><strong>Meta</strong> — Software Engineer II, Agentic Systems · New York, NY</span></li>
+      <li><span class="when">Summer 2024</span><span><strong>Amazon Web Services</strong> — SDE Intern · Arlington, VA</span></li>
+      <li><span class="when">Summer 2023</span><span><strong>Citigroup</strong> — SWE Intern · Tampa, FL</span></li>
+      <li><span class="when">Summer 2022</span><span><strong>Lockheed Martin</strong> — SWE Intern · Manassas, VA</span></li>
+      <li><span class="when">2021 – 2025</span><span><strong>Georgia Institute of Technology</strong> — B.S. Computer Science (Intelligence &amp; Information Internetworks), PURA Undergraduate Researcher (Liu Lab)</span></li>
+    </ul>
+  </section>
+</Base>

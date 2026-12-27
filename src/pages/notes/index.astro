@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const notes = (await getCollection('notes', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+<Base title="Notes" description="Notes by Namkhang Le on agent harnesses, RL environments, and evaluation.">
+  <div class="masthead">
+    <h1>Notes</h1>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Light / Dark theme toggle">Light / Dark</button>
+  </div>
+  {notes.length ? (
+    <ul class="post-list">
+      {notes.map((note) => (
+        <li>
+          <time datetime={note.data.date.toISOString().slice(0, 10)}>{note.data.date.toISOString().slice(0, 10)}</time>
+          <a href={`/notes/${note.id}/`}>{note.data.title}</a>
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <p class="bio">First essays forthcoming. Older career notes live in the <a href="/archive/">archive</a>.</p>
+  )}
+</Base>

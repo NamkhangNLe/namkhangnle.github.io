@@ -1,0 +1,23 @@
+---
+import Base from './Base.astro';
+import 'katex/dist/katex.min.css';
+
+interface Props {
+  title: string;
+  description: string;
+  date: Date;
+  byline?: string;
+  backHref: string;
+  backLabel: string;
+}
+const { title, description, date, byline, backHref, backLabel } = Astro.props;
+const iso = date.toISOString().slice(0, 10);
+---
+<Base title={title} description={description} type="article">
+  <article>
+    <a class="back-link" href={backHref}>← {backLabel}</a>
+    <h1>{title}</h1>
+    <p class="meta"><time datetime={iso}>{iso}</time>{byline && <> · {byline}</>}</p>
+    <slot />
+  </article>
+</Base>
