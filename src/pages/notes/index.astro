@@ -5,6 +5,7 @@ const notes = (await getCollection('notes', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 ---
 <Base title="Notes" description="Notes by Namkhang Le on agent harnesses, RL environments, and evaluation.">
+  <p class="eyebrow">Notes</p>
   <div class="masthead">
     <h1>Notes</h1>
     <button class="theme-toggle" type="button" data-theme-toggle aria-label="Light / Dark theme toggle">Light / Dark</button>
@@ -13,12 +14,12 @@ const notes = (await getCollection('notes', ({ data }) => !data.draft))
     <ul class="post-list">
       {notes.map((note) => (
         <li>
-          <time datetime={note.data.date.toISOString().slice(0, 10)}>{note.data.date.toISOString().slice(0, 10)}</time>
+          <time class="chip" datetime={note.data.date.toISOString().slice(0, 10)}>{note.data.date.toISOString().slice(0, 10)}</time>
           <a href={`/notes/${note.id}/`}>{note.data.title}</a>
         </li>
       ))}
     </ul>
   ) : (
-    <p class="bio">First essays forthcoming. Older career notes live in the <a href="/archive/">archive</a>.</p>
+    <div class="card"><p class="empty-note">First essays forthcoming. Older career notes live in the <a href="/archive/">archive</a>.</p></div>
   )}
 </Base>

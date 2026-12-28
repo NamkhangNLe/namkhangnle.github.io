@@ -17,7 +17,7 @@ const iso = date.toISOString().slice(0, 10);
   <article>
     <a class="back-link" href={backHref}>← {backLabel}</a>
     <h1>{title}</h1>
-    <p class="meta"><time datetime={iso}>{iso}</time>{byline && <> · {byline}</>}</p>
+    <p class="meta"><time class="chip" datetime={iso}>{iso}</time>{byline && <span>{byline}</span>}</p>
     <slot />
   </article>
 </Base>

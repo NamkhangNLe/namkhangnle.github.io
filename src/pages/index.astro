@@ -6,11 +6,11 @@ const notes = (await getCollection('notes', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 ---
 <Base>
-  <header>
-    <div class="masthead">
-      <h1>Namkhang Le</h1>
-      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Light / Dark theme toggle">Light / Dark</button>
-    </div>
+  <header class="card profile">
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Light / Dark theme toggle">Light / Dark</button>
+    <img class="avatar" src="/avatar.jpg" alt="Namkhang Le" width="76" height="76" />
+    <p class="eyebrow">New York · Agent infrastructure</p>
+    <h1>Namkhang Le</h1>
     <p class="bio">
       Software Engineer II at Meta in New York, working on agent infrastructure, harnesses, and
       evaluation systems. Interested in RL environments, reward-hacking detection, and reliable
@@ -28,12 +28,13 @@ const notes = (await getCollection('notes', ({ data }) => !data.draft))
   </header>
 
   <section aria-labelledby="writing">
+    <p class="eyebrow">Notes</p>
     <h2 id="writing">Writing</h2>
     {notes.length ? (
       <ul class="post-list">
         {notes.map((note) => (
           <li>
-            <time datetime={note.data.date.toISOString().slice(0, 10)}>
+            <time class="chip" datetime={note.data.date.toISOString().slice(0, 10)}>
               {note.data.date.toISOString().slice(0, 10)}
             </time>
             <a href={`/notes/${note.id}/`}>{note.data.title}</a>
@@ -41,28 +42,36 @@ const notes = (await getCollection('notes', ({ data }) => !data.draft))
         ))}
       </ul>
     ) : (
-      <p>
-        Writing notes on agent harnesses, RL environments, and evaluation — first essays
-        forthcoming. Older career notes live in the <a href="/archive/">archive</a>.
-      </p>
+      <div class="card">
+        <p class="empty-note">
+          Writing notes on agent harnesses, RL environments, and evaluation — first essays
+          forthcoming. Older career notes live in the <a href="/archive/">archive</a>.
+        </p>
+      </div>
     )}
   </section>
 
   <section aria-labelledby="work">
+    <p class="eyebrow">Ranked</p>
     <h2 id="work">Selected work</h2>
     <ul class="work-list">
       <li>
-        <strong>Open-source RL / evaluation work</strong> — first public release forthcoming.
+        <div>
+          <strong>Open-source RL / evaluation work</strong> — first public release forthcoming.
+        </div>
       </li>
       <li>
-        <a href="https://hemodynamics.vercel.app/"><strong>Emory ICU Hemodynamics Calculator</strong></a> —
-        clinical trend visualization built with Emory University School of Medicine; 3rd Place,
-        Georgia Tech CS Capstone.
+        <div>
+          <a href="https://hemodynamics.vercel.app/"><strong>Emory ICU Hemodynamics Calculator</strong></a> —
+          clinical trend visualization built with Emory University School of Medicine; 3rd Place,
+          Georgia Tech CS Capstone.
+        </div>
       </li>
     </ul>
   </section>
 
   <section aria-labelledby="background">
+    <p class="eyebrow">The list so far</p>
     <h2 id="background">Background</h2>
     <ul class="timeline">
       <li><span class="when">2025 – Present</span><span><strong>Meta</strong> — Software Engineer II, Agentic Systems · New York, NY</span></li>
